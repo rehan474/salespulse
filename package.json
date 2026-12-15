@@ -1,0 +1,12 @@
+{
+  "name": "salespulse",
+  "version": "1.0.0",
+  "description": "AI sales-agent dashboard — revenue, conversion, lead pipeline, scoring, inbox and agent performance",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "python3 -m http.server 5174",
+    "test": "node --test"
+  },
+  "keywords": ["ai", "sales", "dashboard", "analytics", "lead-scoring", "visualisation"]
+}

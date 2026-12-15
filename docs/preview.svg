@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 520" font-family="Inter,system-ui,sans-serif">
+<rect width="1280" height="520" fill="#070b12"/>
+<rect x="0" width="216" height="520" fill="#0a101b"/><line x1="216" x2="216" y2="520" stroke="#1c2a3f"/>
+<circle cx="44" cy="46" r="15" fill="none" stroke="#38e1c6" stroke-width="5"/><circle cx="44" cy="46" r="5" fill="#38e1c6"/>
+<text x="70" y="44" fill="#e8eef7" font-size="19" font-weight="700">SalesPulse</text>
+<text x="70" y="63" fill="#8fa3bb" font-size="11">AI sales command</text>
+<rect x="18" y="96" width="180" height="36" rx="10" fill="#14302e"/><text x="34" y="119" fill="#e8eef7" font-size="14">Overview</text><rect x="18" y="142" width="180" height="36" rx="10" fill="none"/><text x="34" y="165" fill="#8fa3bb" font-size="14">Pipeline</text><rect x="18" y="188" width="180" height="36" rx="10" fill="none"/><text x="34" y="211" fill="#8fa3bb" font-size="14">Inbox</text><rect x="18" y="234" width="180" height="36" rx="10" fill="none"/><text x="34" y="257" fill="#8fa3bb" font-size="14">Lead scoring</text><rect x="18" y="280" width="180" height="36" rx="10" fill="none"/><text x="34" y="303" fill="#8fa3bb" font-size="14">Agents</text>
+<text x="250" y="52" fill="#e8eef7" font-size="26" font-weight="700">Sales overview</text>
+<text x="250" y="74" fill="#8fa3bb" font-size="13">What your AI agents sold, who is heating up, and what needs a human.</text>
+<rect x="250" y="86" width="158" height="92" rx="14" fill="#101a2a" stroke="#1c2a3f"/>
+    <text x="266" y="112" fill="#8fa3bb" font-size="10" letter-spacing="1">REVENUE</text>
+    <text x="266" y="140" fill="#e8eef7" font-size="24" font-weight="700">$182k</text>
+    <polyline points="266,152 286,143 306,147 326,144 346,127 366,135 386,131" fill="none" stroke="#38e1c6" stroke-width="2.4"/><rect x="422" y="86" width="158" height="92" rx="14" fill="#101a2a" stroke="#1c2a3f"/>
+    <text x="438" y="112" fill="#8fa3bb" font-size="10" letter-spacing="1">CONVERSION</text>
+    <text x="438" y="140" fill="#e8eef7" font-size="24" font-weight="700">31.4%</text>
+    <polyline points="438,145 458,150 478,141 498,136 518,131 538,125 558,122" fill="none" stroke="#38e1c6" stroke-width="2.4"/><rect x="594" y="86" width="158" height="92" rx="14" fill="#101a2a" stroke="#1c2a3f"/>
+    <text x="610" y="112" fill="#8fa3bb" font-size="10" letter-spacing="1">CONVERSATIONS</text>
+    <text x="610" y="140" fill="#e8eef7" font-size="24" font-weight="700">4,208</text>
+    <polyline points="610,155 630,144 650,136 670,132 690,133 710,124 730,124" fill="none" stroke="#38e1c6" stroke-width="2.4"/><rect x="766" y="86" width="158" height="92" rx="14" fill="#101a2a" stroke="#1c2a3f"/>
+    <text x="782" y="112" fill="#8fa3bb" font-size="10" letter-spacing="1">NEW LEADS</text>
+    <text x="782" y="140" fill="#e8eef7" font-size="24" font-weight="700">1,864</text>
+    <polyline points="782,156 802,144 822,144 842,135 862,139 882,123 902,130" fill="none" stroke="#38e1c6" stroke-width="2.4"/>
+<rect x="250" y="196" width="676" height="168" rx="14" fill="#0d1420" stroke="#1c2a3f"/>
+<text x="270" y="222" fill="#e8eef7" font-size="15" font-weight="700">Revenue &amp; conversion</text>
+<rect x="270" y="248" width="26" height="82" rx="5" fill="#3d6fd6"/><rect x="314" y="274" width="26" height="56" rx="5" fill="#3d6fd6"/><rect x="358" y="273" width="26" height="57" rx="5" fill="#3d6fd6"/><rect x="402" y="250" width="26" height="80" rx="5" fill="#3d6fd6"/><rect x="446" y="245" width="26" height="85" rx="5" fill="#3d6fd6"/><rect x="490" y="239" width="26" height="91" rx="5" fill="#3d6fd6"/><rect x="534" y="238" width="26" height="92" rx="5" fill="#3d6fd6"/><rect x="578" y="233" width="26" height="97" rx="5" fill="#3d6fd6"/><rect x="622" y="189" width="26" height="141" rx="5" fill="#3d6fd6"/><rect x="666" y="191" width="26" height="139" rx="5" fill="#3d6fd6"/><rect x="710" y="213" width="26" height="117" rx="5" fill="#3d6fd6"/><rect x="754" y="174" width="26" height="156" rx="5" fill="#3d6fd6"/><rect x="798" y="177" width="26" height="153" rx="5" fill="#3d6fd6"/><rect x="842" y="195" width="26" height="135" rx="5" fill="#3d6fd6"/><rect x="886" y="189" width="26" height="141" rx="5" fill="#3d6fd6"/><polyline points="283,288 327,283 371,275 415,275 459,269 503,241 547,249 591,229 635,236 679,225 723,218 767,204 811,191 855,176 899,174" fill="none" stroke="#38e1c6" stroke-width="3"/>
+<rect x="942" y="196" width="322" height="292" rx="14" fill="#0d1420" stroke="#1c2a3f"/>
+<text x="960" y="222" fill="#e8eef7" font-size="15" font-weight="700">Lead pipeline</text>
+<text x="960" y="220" fill="#8fa3bb" font-size="12">New</text><rect x="960" y="226" width="300" height="24" rx="7" fill="#38e1c6"/><text x="960" y="266" fill="#8fa3bb" font-size="12">Engaged</text><rect x="960" y="272" width="252" height="24" rx="7" fill="#4fd8e8"/><text x="960" y="312" fill="#8fa3bb" font-size="12">Qualified</text><rect x="960" y="318" width="196" height="24" rx="7" fill="#5b8cff"/><text x="960" y="358" fill="#8fa3bb" font-size="12">Proposal</text><rect x="960" y="364" width="138" height="24" rx="7" fill="#9a7bff"/><text x="960" y="404" fill="#8fa3bb" font-size="12">Won</text><rect x="960" y="410" width="88" height="24" rx="7" fill="#ffb454"/>
+<rect x="250" y="380" width="676" height="108" rx="14" fill="#0d1420" stroke="#1c2a3f"/>
+<text x="270" y="408" fill="#e8eef7" font-size="15" font-weight="700">Lead scoring</text>
+<circle cx="282" cy="436" r="5" fill="#ff6b81"/><rect x="298" y="430" width="300" height="9" rx="4" fill="#22334d"/><rect x="760" y="426" width="64" height="17" rx="8" fill="#ff6b81" opacity="0.25"/><text x="792" y="438" fill="#ff6b81" font-size="10" font-weight="700" text-anchor="middle">HOT</text><circle cx="282" cy="460" r="5" fill="#ffb454"/><rect x="298" y="454" width="240" height="9" rx="4" fill="#22334d"/><rect x="760" y="450" width="64" height="17" rx="8" fill="#ffb454" opacity="0.25"/><text x="792" y="462" fill="#ffb454" font-size="10" font-weight="700" text-anchor="middle">WARM</text>
+</svg>

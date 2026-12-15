@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalesPulse — AI Sales Agent Dashboard</title>
+<meta name="description" content="Graphical dashboard for AI sales agents: revenue, conversion, lead pipeline, scoring, inbox and agent performance.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%2338e1c6' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%2338e1c6'/></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark">◉</span><div><strong>SalesPulse</strong><small>AI sales command</small></div></div>
+    <nav id="nav">
+      <a href="#overview" class="active">▦ Overview</a>
+      <a href="#pipeline">◧ Pipeline</a>
+      <a href="#inbox">✉ Inbox <span class="pill" id="unread-pill">3</span></a>
+      <a href="#leads">◎ Lead scoring</a>
+      <a href="#agents">⬢ Agents</a>
+    </nav>
+    <div class="side-card">
+      <small>AI resolution</small>
+      <strong id="side-ai">—</strong>
+      <div class="meter"><i id="side-ai-meter"></i></div>
+      <p>Share of leads handled end-to-end by agents, no human needed.</p>
+    </div>
+    <div class="side-foot">
+      <span class="dot"></span> 4 agents online
+      <small>Seeded demo data</small>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar" id="overview">
+      <div>
+        <h1>Sales overview</h1>
+        <p>What your AI agents sold, who is heating up, and what needs a human.</p>
+      </div>
+      <div class="range" role="group" aria-label="Date range">
+        <button data-range="7">7d</button>
+        <button data-range="30" class="active">30d</button>
+        <button data-range="90">90d</button>
+      </div>
+    </header>
+
+    <section class="kpis" id="kpis"></section>
+
+    <section class="grid grid-2-1">
+      <article class="panel">
+        <div class="panel-head"><div><h2>Revenue &amp; conversion</h2><p>Daily revenue (bars) with conversion rate (line)</p></div><span class="tag" id="rev-total"></span></div>
+        <div id="revenue-chart" class="chart"></div>
+        <div class="legend"><span><i class="sw bar"></i>Revenue</span><span><i class="sw line"></i>Conversion rate</span></div>
+      </article>
+
+      <article class="panel" id="pipeline">
+        <div class="panel-head"><div><h2>Lead pipeline</h2><p id="funnel-note"></p></div></div>
+        <div id="funnel"></div>
+      </article>
+    </section>
+
+    <section class="grid grid-1-2">
+      <article class="panel" id="inbox">
+        <div class="panel-head"><div><h2>Conversation inbox</h2><p>Latest threads across channels</p></div><span class="tag" id="inbox-tag"></span></div>
+        <div id="inbox-list"></div>
+      </article>
+
+      <article class="panel" id="leads">
+        <div class="panel-head">
+          <div><h2>Lead scoring</h2><p>40 engagement · 30 intent · 15 value · 15 recency</p></div>
+          <input id="lead-search" type="search" placeholder="Filter leads…" aria-label="Filter leads">
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Lead</th><th>Channel</th><th>Stage</th><th>Value</th><th>Score</th><th>Grade</th></tr></thead>
+          <tbody id="lead-rows"></tbody>
+        </table></div>
+      </article>
+    </section>
+
+    <section class="panel" id="agents">
+      <div class="panel-head"><div><h2>Agent performance</h2><p>Ranked by attributed revenue</p></div></div>
+      <div class="agents" id="agent-grid"></div>
+    </section>
+
+    <footer>SalesPulse · seeded demo dataset generated in code — no real customers · Built by <a href="https://github.com/rehan474">Mohammad Rehan</a></footer>
+  </main>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
