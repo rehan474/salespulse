@@ -92,3 +92,31 @@ test("formatting helpers", () => {
   assert.equal(formatDelta(0.124), "+12.4%");
   assert.equal(formatDelta(-0.03), "−3.0%");
 });
+
+test("channel mix shares sum to one", async () => {
+  const { channelMix } = await import("../src/engine.js");
+  const { leads } = generateDataset();
+  const mix = channelMix(leads);
+  assert.equal(mix.reduce((s, m) => s + m.count, 0), leads.length);
+  assert.ok(Math.abs(mix.reduce((s, m) => s + m.share, 0) - 1) < 1e-9);
+});
+
+test("activity heatmap is a bounded 7x12 grid, quieter at night", async () => {
+  const { activityHeatmap } = await import("../src/engine.js");
+  const grid = activityHeatmap();
+  assert.equal(grid.length, 7);
+  for (const row of grid) {
+    assert.equal(row.length, 12);
+    for (const v of row) assert.ok(v >= 0 && v <= 1);
+  }
+  assert.ok(grid[1][6] > grid[1][0]); // weekday midday beats weekday 00:00
+});
+
+test("report contains KPIs, pipeline and the demo-data disclaimer", async () => {
+  const { buildReport } = await import("../src/engine.js");
+  const report = buildReport(generateDataset(), 30);
+  assert.match(report, /SalesPulse report — last 30 days/);
+  assert.match(report, /No real customers/);
+  assert.match(report, /## Pipeline/);
+  assert.match(report, /## Top leads/);
+});

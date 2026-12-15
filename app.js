@@ -1,6 +1,7 @@
 import {
   generateDataset, computeKpis, buildFunnel, funnelConversion,
   bucketSeries, sparklinePoints, formatMoney, formatDelta,
+  channelMix, activityHeatmap, buildReport,
 } from "./src/engine.js";
 
 const data = generateDataset({ seed: 42, days: 90 });
@@ -13,21 +14,22 @@ function renderKpis() {
   const k = computeKpis(data.daily, range);
   const windowRows = data.daily.slice(-range);
   const cards = [
-    { label: "Revenue", value: formatMoney(k.revenue.value), delta: k.revenue.delta, series: bucketSeries(windowRows, "revenue", 14), color: "#38e1c6" },
-    { label: "Conversion rate", value: `${(k.conversionRate.value * 100).toFixed(1)}%`, delta: k.conversionRate.delta, series: windowRows.map((d) => d.conversions / d.leads), color: "#5b8cff" },
-    { label: "Conversations", value: k.conversations.value.toLocaleString(), delta: k.conversations.delta, series: bucketSeries(windowRows, "conversations", 14), color: "#9a7bff" },
-    { label: "New leads", value: k.leads.value.toLocaleString(), delta: k.leads.delta, series: bucketSeries(windowRows, "leads", 14), color: "#ffb454" },
+    { label: "Revenue", num: k.revenue.value, fmt: formatMoney, delta: k.revenue.delta, series: bucketSeries(windowRows, "revenue", 14), color: "#38e1c6" },
+    { label: "Conversion rate", num: k.conversionRate.value * 100, fmt: (v) => `${v.toFixed(1)}%`, delta: k.conversionRate.delta, series: windowRows.map((d) => d.conversions / d.leads), color: "#5b8cff" },
+    { label: "Conversations", num: k.conversations.value, fmt: (v) => Math.round(v).toLocaleString(), delta: k.conversations.delta, series: bucketSeries(windowRows, "conversations", 14), color: "#9a7bff" },
+    { label: "New leads", num: k.leads.value, fmt: (v) => Math.round(v).toLocaleString(), delta: k.leads.delta, series: bucketSeries(windowRows, "leads", 14), color: "#ffb454" },
   ];
   $("kpis").innerHTML = cards.map((c) => `
-    <article class="kpi">
+    <article class="kpi" style="--c:${c.color}">
       <small>${c.label}</small>
-      <div class="value">${c.value}</div>
+      <div class="value" data-num="${c.num}">0</div>
       <div class="delta ${c.delta >= 0 ? "up" : "down"}">${c.delta >= 0 ? "▲" : "▼"} ${formatDelta(c.delta)} <span>vs prior ${range}d</span></div>
       <svg viewBox="0 0 120 38" preserveAspectRatio="none" aria-hidden="true">
         <polyline points="${sparklinePoints(c.series, 120, 38)}" fill="none" stroke="${c.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
       </svg>
     </article>`).join("");
 
+  document.querySelectorAll(".kpi .value").forEach((el, i) => countUp(el, cards[i].num, cards[i].fmt));
   const ai = Math.round(k.aiResolution.value * 100);
   $("side-ai").textContent = `${ai}%`;
   $("side-ai-meter").style.width = `${ai}%`;
@@ -169,3 +171,100 @@ renderFunnel();
 renderInbox();
 renderLeads();
 renderAgents();
+
+function countUp(el, target, fmt) {
+  const start = performance.now(), dur = 850;
+  const tick = (now) => {
+    const p = Math.min(1, (now - start) / dur);
+    el.textContent = fmt(target * (1 - (1 - p) ** 3));
+    if (p < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+function renderChannelMix() {
+  const mix = channelMix(data.leads);
+  const colors = ["#38e1c6", "#5b8cff", "#9a7bff", "#ffb454"];
+  const R = 44, C = 2 * Math.PI * R;
+  let offset = 0;
+  const segments = mix.map((m, i) => {
+    const len = m.share * C;
+    const seg = `<circle cx="59" cy="59" r="${R}" fill="none" stroke="${colors[i]}" stroke-width="15"
+      stroke-dasharray="${Math.max(0, len - 3)} ${C - len + 3}" stroke-dashoffset="${-offset}"
+      transform="rotate(-90 59 59)"><title>${esc(m.channel)}: ${m.count} leads</title></circle>`;
+    offset += len;
+    return seg;
+  }).join("");
+  $("channel-mix").innerHTML = `
+    <div class="donut-wrap">
+      <svg viewBox="0 0 118 118" role="img" aria-label="Channel mix donut">${segments}
+        <text x="59" y="56" text-anchor="middle" fill="#e8eef7" font-size="19" font-weight="750">${data.leads.length}</text>
+        <text x="59" y="73" text-anchor="middle" fill="#8fa3bb" font-size="10">active leads</text>
+      </svg>
+      <div class="donut-legend">${mix.map((m, i) => `
+        <div><i style="background:${colors[i]}"></i>${esc(m.channel)}<span>${m.count} · ${formatMoney(m.value)}</span></div>`).join("")}
+      </div>
+    </div>`;
+}
+
+function renderHeatmap() {
+  const days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+  const grid = activityHeatmap();
+  $("heatmap").innerHTML = `<div class="heat">${grid.map((row, d) =>
+    `<small>${days[d]}</small>` + row.map((v, b) =>
+      `<i style="opacity:${(0.08 + v * 0.92).toFixed(2)}" title="${days[d]} ${String(b * 2).padStart(2, "0")}:00 — ${Math.round(v * 100)}% activity"></i>`).join("")
+  ).join("")}</div>`;
+}
+
+// Simulated live feed (demo data) — rotates agent events.
+const FEED_EVENTS = [
+  ["✉", "<b>Aria</b> qualified a new lead from WhatsApp", "just now"],
+  ["◎", "<b>Nova Interiors</b> score rose to 81 — Hot", "1m ago"],
+  ["⬢", "<b>Kai</b> booked a demo meeting for tomorrow", "3m ago"],
+  ["✉", "<b>Nova</b> resolved a pricing question on web chat", "5m ago"],
+  ["◧", "<b>Harbor Hotels</b> moved to Proposal stage", "8m ago"],
+  ["⬢", "<b>Rex</b> re-engaged 12 dormant leads by email", "12m ago"],
+  ["◎", "<b>Vertex Fitness</b> opened the proposal twice", "16m ago"],
+  ["✉", "<b>Aria</b> sent a follow-up on Instagram", "21m ago"],
+];
+let feedIndex = 0, feedTimer = null;
+function pushFeedItem() {
+  const [icon, text, when] = FEED_EVENTS[feedIndex % FEED_EVENTS.length];
+  feedIndex++;
+  const feed = $("live-feed");
+  feed.insertAdjacentHTML("afterbegin",
+    `<div class="feed-item"><span class="ic">${icon}</span><div><p>${text}</p><small>${when}</small></div></div>`);
+  while (feed.children.length > 5) feed.lastElementChild.remove();
+}
+function startFeed() {
+  for (let i = 0; i < 5; i++) pushFeedItem();
+  feedTimer = setInterval(pushFeedItem, 6000);
+}
+$("live-toggle").addEventListener("click", (e) => {
+  if (feedTimer) { clearInterval(feedTimer); feedTimer = null; e.target.textContent = "Resume"; }
+  else { feedTimer = setInterval(pushFeedItem, 6000); e.target.textContent = "Pause"; }
+});
+
+// Accent themes, remembered between visits.
+function setAccent(name) {
+  document.documentElement.dataset.accent = name;
+  document.querySelectorAll(".swatch").forEach((s) => s.classList.toggle("active", s.dataset.accent === name));
+  try { localStorage.setItem("salespulse-accent", name); } catch { /* private mode */ }
+}
+document.querySelectorAll(".swatch").forEach((s) =>
+  s.addEventListener("click", () => setAccent(s.dataset.accent)));
+try { setAccent(localStorage.getItem("salespulse-accent") || "teal"); } catch { setAccent("teal"); }
+
+// Markdown report export.
+$("export-btn").addEventListener("click", () => {
+  const blob = new Blob([buildReport(data, range)], { type: "text/markdown" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `salespulse-report-${range}d.md`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+renderChannelMix();
+renderHeatmap();
+startFeed();

@@ -5,19 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SalesPulse — AI Sales Agent Dashboard</title>
 <meta name="description" content="Graphical dashboard for AI sales agents: revenue, conversion, lead pipeline, scoring, inbox and agent performance.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='38' fill='none' stroke='%2338e1c6' stroke-width='10'/><circle cx='50' cy='50' r='12' fill='%2338e1c6'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338e1c6'/><stop offset='1' stop-color='%235b8cff'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='%230a1220'/><polyline points='8,34 20,34 26,18 34,48 40,34 56,34' fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg>">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><span class="brand-mark">◉</span><div><strong>SalesPulse</strong><small>AI sales command</small></div></div>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="lg-a"/><stop offset="1" class="lg-b"/></linearGradient></defs>
+        <rect x="2" y="2" width="60" height="60" rx="16" class="logo-bg"/>
+        <polyline class="logo-line" points="9,34 20,34 26,17 34,49 40,34 55,34"/>
+        <circle class="logo-dot" cx="55" cy="34" r="3.4"/>
+      </svg>
+      <div><strong>Sales<span class="brand-accent">Pulse</span></strong><small>AI sales command</small></div>
+    </div>
     <nav id="nav">
       <a href="#overview" class="active">▦ Overview</a>
       <a href="#pipeline">◧ Pipeline</a>
       <a href="#inbox">✉ Inbox <span class="pill" id="unread-pill">3</span></a>
       <a href="#leads">◎ Lead scoring</a>
       <a href="#agents">⬢ Agents</a>
+      <a href="#activity">∿ Activity</a>
     </nav>
     <div class="side-card">
       <small>AI resolution</small>
@@ -37,10 +46,18 @@
         <h1>Sales overview</h1>
         <p>What your AI agents sold, who is heating up, and what needs a human.</p>
       </div>
+      <div class="top-controls">
+        <div class="accents" role="group" aria-label="Accent colour">
+          <button data-accent="teal" class="swatch teal active" title="Teal accent" aria-label="Teal accent"></button>
+          <button data-accent="violet" class="swatch violet" title="Violet accent" aria-label="Violet accent"></button>
+          <button data-accent="amber" class="swatch amber" title="Amber accent" aria-label="Amber accent"></button>
+        </div>
+        <button id="export-btn" class="export-btn">⇩ Export report</button>
       <div class="range" role="group" aria-label="Date range">
         <button data-range="7">7d</button>
         <button data-range="30" class="active">30d</button>
         <button data-range="90">90d</button>
+      </div>
       </div>
     </header>
 
@@ -74,6 +91,23 @@
           <thead><tr><th>Lead</th><th>Channel</th><th>Stage</th><th>Value</th><th>Score</th><th>Grade</th></tr></thead>
           <tbody id="lead-rows"></tbody>
         </table></div>
+      </article>
+    </section>
+
+    <section class="grid grid-3" id="activity">
+      <article class="panel">
+        <div class="panel-head"><div><h2>Channel mix</h2><p>Where leads come from</p></div></div>
+        <div id="channel-mix"></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2>Activity heatmap</h2><p>Conversations by day &amp; hour</p></div></div>
+        <div id="heatmap"></div>
+        <div class="heat-legend"><span>Quiet</span><i></i><span>Peak</span></div>
+      </article>
+      <article class="panel">
+        <div class="panel-head"><div><h2><span class="live-dot"></span>Live activity</h2><p>Simulated demo feed</p></div>
+        <button id="live-toggle" class="mini-btn">Pause</button></div>
+        <div id="live-feed"></div>
       </article>
     </section>
 

@@ -14,6 +14,10 @@
 - ✉ **Conversation inbox** — latest threads across WhatsApp, web chat, email and Instagram, with sentiment, unread state and the handling agent
 - ◎ **Transparent lead scoring** — every score is explainable (40 engagement · 30 buying intent · 15 deal value · 15 recency) with Hot / Warm / Cool / Cold health badges and live filtering
 - ⬢ **Agent performance** — attributed revenue, resolution rate, meetings booked, response time and satisfaction per AI agent
+- ◉ **Animated pulse logo + accent themes** — teal / violet / amber, remembered between visits
+- ∿ **Channel mix donut, activity heatmap & live feed** — where leads come from, when they talk, and what agents just did (simulated demo feed)
+- ⇩ **Report export** — one-click Markdown summary of KPIs, pipeline, top leads and agents
+- ✨ **Motion with restraint** — count-up KPIs, growing chart bars, hover lift, `prefers-reduced-motion` respected
 - ✅ **Tested engine** — pure analytics/scoring functions with a `node:test` suite and GitHub Actions CI
 
 ## Quick start

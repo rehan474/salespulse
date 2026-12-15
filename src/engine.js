@@ -234,3 +234,61 @@ export function formatDelta(delta) {
 function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
+
+/** Lead count + pipeline value grouped by acquisition channel. */
+export function channelMix(leads) {
+  return CHANNELS.map((channel) => {
+    const rows = leads.filter((l) => l.channel === channel);
+    return {
+      channel,
+      count: rows.length,
+      value: rows.reduce((total, l) => total + l.value, 0),
+      share: leads.length ? rows.length / leads.length : 0,
+    };
+  }).sort((a, b) => b.count - a.count);
+}
+
+/**
+ * Deterministic conversation-activity heatmap: 7 days x 12 two-hour
+ * blocks, values 0..1, peaking in business hours on weekdays.
+ */
+export function activityHeatmap(seed = 99) {
+  const rand = seededRandom(seed);
+  return Array.from({ length: 7 }, (_, day) =>
+    Array.from({ length: 12 }, (_, block) => {
+      const hour = block * 2;
+      const business = Math.exp(-((hour - 13) ** 2) / 26);
+      const weekend = day >= 5 ? 0.42 : 1;
+      return Math.min(1, Math.max(0.04, business * weekend * (0.72 + rand() * 0.45)));
+    }));
+}
+
+/** Shareable Markdown summary of the current dashboard window. */
+export function buildReport(data, range = 30) {
+  const k = computeKpis(data.daily, range);
+  const funnel = buildFunnel(data.leads);
+  const top = data.leads.slice(0, 5);
+  const lines = [
+    `# SalesPulse report — last ${range} days`,
+    "",
+    "> Generated from the seeded demo dataset. No real customers.",
+    "",
+    "## KPIs",
+    `- Revenue: ${formatMoney(k.revenue.value)} (${formatDelta(k.revenue.delta)} vs prior ${range}d)`,
+    `- Conversion rate: ${(k.conversionRate.value * 100).toFixed(1)}% (${formatDelta(k.conversionRate.delta)})`,
+    `- Conversations: ${k.conversations.value.toLocaleString()} (${formatDelta(k.conversations.delta)})`,
+    `- New leads: ${k.leads.value.toLocaleString()} (${formatDelta(k.leads.delta)})`,
+    `- AI resolution: ${Math.round(k.aiResolution.value * 100)}%`,
+    "",
+    "## Pipeline",
+    ...funnel.map((f) => `- ${f.stage}: ${f.count} leads · ${formatMoney(f.value)}`),
+    "",
+    "## Top leads",
+    ...top.map((l) => `- ${l.company} (${l.contact}) — score ${l.score} · ${l.grade} · ${formatMoney(l.value)} · ${l.stage}`),
+    "",
+    "## Agents",
+    ...data.agents.map((a) => `- ${a.name} (${a.role}): ${formatMoney(a.revenue)} · ${Math.round(a.resolutionRate * 100)}% resolved · ${a.satisfaction.toFixed(1)}/5`),
+    "",
+  ];
+  return lines.join("\n");
+}
