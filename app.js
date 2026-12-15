@@ -159,6 +159,16 @@ document.querySelectorAll(".range button").forEach((btn) => {
   });
 });
 $("lead-search").addEventListener("input", (e) => renderLeads(e.target.value));
+
+// Press "/" anywhere to jump to lead search; Escape clears it.
+function focusLeadSearch() { $("lead-search").focus(); $("lead-search").select(); }
+document.addEventListener("keydown", (e) => {
+  const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || "");
+  if (e.key === "/" && !typing) { e.preventDefault(); focusLeadSearch(); }
+  if (e.key === "Escape" && document.activeElement === $("lead-search")) {
+    $("lead-search").value = ""; renderLeads(""); $("lead-search").blur();
+  }
+});
 document.querySelectorAll("#nav a").forEach((link) => {
   link.addEventListener("click", () => {
     document.querySelectorAll("#nav a").forEach((a) => a.classList.remove("active"));
