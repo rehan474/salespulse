@@ -292,3 +292,25 @@ export function buildReport(data, range = 30) {
   ];
   return lines.join("\n");
 }
+
+const CSV_COLUMNS = [
+  ["id", "ID"], ["company", "Company"], ["contact", "Contact"],
+  ["channel", "Channel"], ["stage", "Stage"], ["value", "Value (USD)"],
+  ["score", "Score"], ["grade", "Grade"], ["messages", "Messages"],
+  ["agent", "Agent"], ["recencyDays", "Days since activity"],
+];
+
+function csvCell(value) {
+  let text = String(value ?? "");
+  // Neutralise spreadsheet formula injection from text fields.
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+/** CSV for the leads table (e.g. the currently filtered rows). */
+export function leadsToCsv(leads) {
+  const header = CSV_COLUMNS.map(([, label]) => csvCell(label)).join(",");
+  const rows = leads.map((lead) =>
+    CSV_COLUMNS.map(([key]) => csvCell(lead[key])).join(","));
+  return [header, ...rows].join("\r\n") + "\r\n";
+}

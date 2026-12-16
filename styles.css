@@ -83,6 +83,7 @@ h1{margin:0;font-size:27px;letter-spacing:-.4px}
 .chip.pos{color:var(--accent);border-color:#38e1c655}
 
 /* Table */
+.lead-tools{display:flex;gap:8px;align-items:center}
 #lead-search{background:#0a1220;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit;font-size:13px;min-width:170px}
 #lead-search:focus{outline:2px solid #38e1c666;border-color:transparent}
 .table-wrap{overflow-x:auto}

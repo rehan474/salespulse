@@ -120,3 +120,17 @@ test("report contains KPIs, pipeline and the demo-data disclaimer", async () => 
   assert.match(report, /## Pipeline/);
   assert.match(report, /## Top leads/);
 });
+
+test("leads CSV has a header, one row per lead, and safe quoting", async () => {
+  const { leadsToCsv } = await import("../src/engine.js");
+  const { leads } = generateDataset();
+  const csv = leadsToCsv(leads);
+  const lines = csv.trimEnd().split("\r\n");
+  assert.equal(lines.length, leads.length + 1);
+  assert.match(lines[0], /^ID,Company,Contact,Channel,Stage,/);
+  assert.ok(lines[1].startsWith(leads[0].id + ","));
+  const tricky = leadsToCsv([{ id: "L-1", company: 'Acme, "Inc"', contact: "=cmd", channel: "Email", stage: "New", value: 100, score: 10, grade: "Cold", messages: 1, agent: "Aria", recencyDays: 3 }]);
+  assert.match(tricky, /"Acme, ""Inc""/);
+  assert.match(tricky, /'=cmd/);
+  assert.equal(leadsToCsv([]).trimEnd().split("\r\n").length, 1);
+});

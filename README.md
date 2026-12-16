@@ -17,6 +17,7 @@
 - ◉ **Animated pulse logo + accent themes** — teal / violet / amber, remembered between visits
 - ∿ **Channel mix donut, activity heatmap & live feed** — where leads come from, when they talk, and what agents just did (simulated demo feed)
 - ⇩ **Report export** — one-click Markdown summary of KPIs, pipeline, top leads and agents
+- ⇩ **Leads CSV export** — download the currently filtered lead table as CSV
 - ✨ **Motion with restraint** — count-up KPIs, growing chart bars, hover lift, `prefers-reduced-motion` respected
 - ✅ **Tested engine** — pure analytics/scoring functions with a `node:test` suite and GitHub Actions CI
 

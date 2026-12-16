@@ -1,7 +1,7 @@
 import {
   generateDataset, computeKpis, buildFunnel, funnelConversion,
   bucketSeries, sparklinePoints, formatMoney, formatDelta,
-  channelMix, activityHeatmap, buildReport,
+  channelMix, activityHeatmap, buildReport, leadsToCsv,
 } from "./src/engine.js";
 
 const data = generateDataset({ seed: 42, days: 90 });
@@ -117,10 +117,12 @@ function renderInbox() {
   });
 }
 
+let visibleLeads = data.leads;
 function renderLeads(filter = "") {
   const q = filter.trim().toLowerCase();
   const rows = data.leads.filter((l) =>
     !q || `${l.company} ${l.contact} ${l.channel} ${l.stage} ${l.grade}`.toLowerCase().includes(q));
+  visibleLeads = rows;
   const barColor = { Hot: "#ff6b81", Warm: "#ffb454", Cool: "#5b8cff", Cold: "#8fa3bb" };
   $("lead-rows").innerHTML = rows.length ? rows.map((l) => `
     <tr>
@@ -278,3 +280,13 @@ $("export-btn").addEventListener("click", () => {
 renderChannelMix();
 renderHeatmap();
 startFeed();
+
+// CSV export of the leads currently shown (respects the search filter).
+$("leads-csv-btn").addEventListener("click", () => {
+  const blob = new Blob([leadsToCsv(visibleLeads)], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "salespulse-leads.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
