@@ -1,3 +1,9 @@
+<div align="center">
+
+![SalesPulse logo](docs/logo.svg)
+
+</div>
+
 # ◉ SalesPulse
 
 **AI sales-agent dashboard** — see what your AI agents sold, which leads are heating up, and what still needs a human: revenue and conversion charts, a lead pipeline funnel, a conversation inbox, transparent lead scoring, and per-agent performance.
